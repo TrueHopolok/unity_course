@@ -94,7 +94,7 @@ Layout можно кастоматизировать. Я советую выбр
 
 Инфа взята и обобщена из официального [Источника](https://unity.com/how-to/naming-and-code-style-tips-c-scripting-unity#fields-and-variables).
 
-- `PascalCase` - everything
+- `PascalCase` - everything except private fields, methods and excluding prefixes for field type (static, const, member)
 - `camelCase` - private fields and methods
 - `IAnimal` - prefix `I` for interfaces
 - `m_field` - prefix `m_` for any non-static fields (both private and public)
