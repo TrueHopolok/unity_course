@@ -121,8 +121,68 @@ Unity обычно использует Composition с чего мы также 
   - Component - инфа, которую можно прикрепить к объекту
   - System - отдельная система которая обрабатывает все компоненты.
 
-### 4.4. Пишем код для птички
+### 4.4. Базовый синтаксис языка
 
 ```c#
+// Types:
+sbyte    byte     8  bit
+short    ushort   16 bit
+int      uint     32 bit
+long     ulong    64 bit
+float             32 bit
+double            64 bit
+bool              8 bit
+char              16 bit (UTF-16)
+string            16*n bit
+
+
+// Variables:
+type name = value;
+int a     = 10;
+uint a    = 10u;
+long a    = 10l;
+ulong a   = 10ul;
+float a   = 10.0f;
+double a  = 10.0d;
+int c;          // not initialized, thus will throw an error on access
+int? n = null;  // variable can be initialized as null
+const int d = 42;
+
+
+// Strings:
+string s;                         // not init
+string? s = null;                 // init to null
+string s = System.String.Empty;   // init to empty string and not ""
+
+string s = "c:\\Path\\Unity.exe";   // c:\Path\Unity.exe
+string s = @"c:\Path\Unity.exe";    // c:\Path\Unity.exe
+string s = "Hello" + "World";
+string s = """ this is multiline string """;
+
+char[] c = { 'A', 'B', 'C' };
+string s = $"{c[0]}";
+string s = new string(c);
+Debug.Log(s[0]); // A
+
+
+// Structs:
+public struct B
+{
+    // the same thing as class
+    // but stores values directly
+};
+
+// Interfaces?
 // todo
+
+// Classes:
+public class A : MonoBehaviour
+{
+
+    private double m_explicitPrivateField = 100.0d;
+    float m_implicitPrivateField = 100.0f;
+    [SerializeField] uint m_serializedPrivateField = 100u; // can be changed in editor
+
+    public float m_PublicField = 100.0f; // can be changed in editor
+}
 ```
