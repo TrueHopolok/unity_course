@@ -179,6 +179,8 @@ public struct B
 
 
 // Classes:
+// MonoBehaviour is base class for all Unity objects.
+// It has Init, Start, Update, FixedUpdate.
 public class A : MonoBehaviour
 {
     private double m_explicitPrivateField = 100.0d;
