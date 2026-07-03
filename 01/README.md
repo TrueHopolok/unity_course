@@ -1,5 +1,8 @@
 # Лекция 1
 
+Предысловие - эта лекция может быть разделена на 2 занятия.
+Потенциально не всё необходимо сразу вываливать на учеников (оссобено часть с базовым синтаксисом C#).
+
 ## Темы урока
 
 1. Обзор семестра
@@ -123,6 +126,8 @@ Unity обычно использует Composition с чего мы также 
 
 ### 4.4. Базовый синтаксис языка
 
+В этой главе объясняется синтаксис C#, а также `MonoBehaviour` класс в краце.
+
 ```c#
 // Types:
 sbyte    byte     8  bit
@@ -170,19 +175,59 @@ public struct B
 {
     // the same thing as class
     // but stores values directly
-};
+}
 
-// Interfaces?
-// todo
 
 // Classes:
 public class A : MonoBehaviour
 {
-
     private double m_explicitPrivateField = 100.0d;
     float m_implicitPrivateField = 100.0f;
     [SerializeField] uint m_serializedPrivateField = 100u; // can be changed in editor
 
     public float m_PublicField = 100.0f; // can be changed in editor
+
+    // Executed once before first frame when object is added, but before Start
+    // Used to add references for itself
+    void Init() {}
+
+    // Executed once before first frame when object is added, but after Init
+    // Used to initialization ans referencing other objects
+    void Start() {}
+
+    // Executed each frame with various delay
+    // Used for everything except physics
+    // Time.deltaTime is time passed between 2nd to last and last frames
+    void Update() {}
+
+    // Executed each frame with a constant delay
+    // Used for physics
+    // Time.fixedDeltaTime will stay the same even if some frames are dropped
+    void FixedUpdate() {}
+}
+
+
+// Interfaces (can be skipped on this lecture atleast)
+interface IResetable
+{
+    void Reset();
+}
+
+interface IEquatable<T>
+{
+    bool Equal(T obj);
+}
+
+public class IntWithReset : IResetable, IEquatable<IntWithReset>
+{
+    public int e = 0;
+
+    void Reset() {
+        e = 0;
+    }
+
+    bool Equal(IntWithReset obj) {
+        return e == obj.e;
+    }
 }
 ```
