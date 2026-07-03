@@ -1,10 +1,6 @@
 # Лекция 1
 
-Потенциально не всё необходимо сразу вываливать на учеников (оссобено часть с базовым синтаксисом C#).
-
-Эта лекция является вводной в работу с движком, в свою очередь
-2ая лекция является её практической частью.
-То есть обе лекции можно как соеденить так и разделить на 1-2 занятия.
+1ая лекция имеет много потенциально не очень нужной информации (4.4. глава).Возмонжо стоит что то не рассказывать или рассказать поверхостно.
 
 ## Темы урока
 
@@ -12,7 +8,7 @@
 
 2. Установка и подготовка рабочей среды.
 
-3. Обзор редактора и базовых скриптов.
+3. Обзор редактора.
 
 4. C# скриптовый язык.
 
@@ -29,7 +25,7 @@
 
 Начнём с работы в 2D, поэтому проект создаём из `Universal 2D Preset`.
 
-Цель этого и следующего занятия разобратся в движке и написать Flappy Bird.
+Цель этой и следующей лекции разобратся в движке и написать Flappy Bird.
 
 ### 3.1. Интерфейс Unity
 
@@ -71,7 +67,7 @@ Layout можно кастоматизировать. Я советую выбр
 
 1. В `Inspector` нажимаем добавить компонент. Выбираем `RigidBody2D`.
 
-Отлично, птичка теперь имеет гравитацию. Чуть более подробно про физику будет на следующих занятиях.
+Отлично, птичка теперь имеет гравитацию. Более подробно про физику будет на следующих занятиях.
 
 ## 4. C# скрипты
 
@@ -100,12 +96,12 @@ Layout можно кастоматизировать. Я советую выбр
 
 Инфа взята и обобщена из официального [Источника](https://unity.com/how-to/naming-and-code-style-tips-c-scripting-unity#fields-and-variables).
 
-- `PascalCase` - everything except private fields, methods and excluding prefixes for field type (static, const, member)
-- `camelCase` - private fields and methods
+- `PascalCase` - public fields and methods
+- `camelCase` - private fields and methods, local variables
 - `IAnimal` - prefix `I` for interfaces
-- `m_field` - prefix `m_` for any non-static fields (both private and public)
-- `s_field` - prefix `s_` for any static fields (both private and public)
-- `k_field` - prefix `k_` for any constants (both private and public)
+- `m_field` - [optional] prefix `m_` for any non-static fields (both private and public)
+- `s_field` - [optional] prefix `s_` for any static fields (both private and public)
+- `k_field` - [optional] prefix `k_` for any constants (both private and public)
 - `Door` - variables are generaly nouns
 - `isDead` - `is` and/or `has` for boolean variables
 - `SetVariableToValue` - methods and functions start with verb
@@ -236,3 +232,7 @@ public class IntWithReset : IResetable, IEquatable<IntWithReset>
     }
 }
 ```
+
+# 5. Полёт птички
+
+Отлично, теперь познакомившись поближе с синтаксисом, можно начать работать над кодом птички. Начнём с полёта.
