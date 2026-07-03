@@ -179,7 +179,7 @@ public struct B
 
 // Classes:
 // MonoBehaviour is base class for all Unity objects.
-// It has Init, Start, Update, FixedUpdate.
+// It has Awake, Start, Update, FixedUpdate.
 public class A : MonoBehaviour
 {
     private double m_explicitPrivateField = 100.0d;
@@ -190,9 +190,9 @@ public class A : MonoBehaviour
 
     // Executed once before first frame when object is added, but before Start
     // Used to add references for itself
-    void Init() {}
+    void Awake() {}
 
-    // Executed once before first frame when object is added, but after Init
+    // Executed once before first frame when object is added, but after Awake
     // Used to initialization ans referencing other objects
     void Start() {}
 
