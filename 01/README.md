@@ -1,6 +1,6 @@
 # Лекция 1
 
-1ая лекция имеет много потенциально не очень нужной информации (4.4. глава).Возмонжо стоит что то не рассказывать или рассказать поверхостно.
+1ая лекция имеет много потенциально не очень нужной информации (4.4. глава). Возмонжо стоит что то не рассказывать или рассказать поверхостно.
 
 ## Темы урока
 
@@ -11,6 +11,8 @@
 3. Обзор редактора.
 
 4. C# скриптовый язык.
+
+5. Полёт птички
 
 ## 1. Обзор семестра
 
@@ -233,6 +235,75 @@ public class IntWithReset : IResetable, IEquatable<IntWithReset>
 }
 ```
 
-# 5. Полёт птички
+## 5. Полёт птички
 
 Отлично, теперь познакомившись поближе с синтаксисом, можно начать работать над кодом птички. Начнём с полёта.
+
+```c#
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Bird : MonoBehaviour
+{
+    // Works best with gravity scale being x2
+    [SerializeField] float jumpVelocity = 8.0f;
+    Rigidbody2D rigidBody;
+    InputControls controls;
+    InputAction jumpAction;
+    bool jumpRequested = false;
+
+    void Awake()
+    {
+        // Connecting all components
+        rigidBody = GetComponent<Rigidbody2D>();
+
+        // Initializing controls for this GameObject
+        controls = new InputControls();
+        controls.Enable();
+
+        // Assigning all input actions
+        jumpAction = controls.Player.Jump;
+    }
+
+    // Everything is handled here including input,
+    // with sole exception of physics of course
+    void Update()
+    {
+        if (jumpAction.WasPressedThisFrame())
+        {
+            jumpRequested = true;
+        }
+    }
+
+    // Handles physics logic
+    void FixedUpdate()
+    {
+        if (jumpRequested)
+        {
+            rigidBody.linearVelocityY = jumpVelocity;
+            jumpRequested = false;
+        }
+    }
+
+    // Destructor of the GameObject
+    void OnDestroy()
+    {
+        // Disable and Destory controls,
+        // Freeing the memeory
+        controls.Disable();
+        controls.Dispose();
+    }
+}
+```
+
+Скачать
+
+## Итоги
+
+На этом 1ую лекцию можно закончить.
+По итогу дети должны были научится:
+
+- Скачать и установить Unity (если до этого не был)
+- Оринтироватся в редакторе
+- Понять базово синтаксис
+- Написать код полёта птички и разобраться как он работает
