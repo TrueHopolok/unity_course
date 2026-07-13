@@ -239,6 +239,8 @@ public class IntWithReset : IResetable, IEquatable<IntWithReset>
 
 Отлично, теперь познакомившись поближе с синтаксисом, можно начать работать над кодом птички. Начнём с полёта.
 
+Но перед этим настроем Input. Надо найти файл InputSystem_Actions и нажать в нём - создать C# класс. До этого можно переназвать файл как InputControls.
+
 ```c#
 using UnityEngine;
 using UnityEngine.InputSystem;
