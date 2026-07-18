@@ -287,12 +287,20 @@ public class Bird : MonoBehaviour
         }
     }
 
+    void OnEnable()
+    {
+        controls.Enable();
+    }
+
+    void OnDisable()
+    {
+        controls.Disable();
+    }
+
     // Destructor of the GameObject
     void OnDestroy()
     {
-        // Disable and Destory controls,
-        // Freeing the memeory
-        controls.Disable();
+        // Frees memory
         controls.Dispose();
     }
 }
