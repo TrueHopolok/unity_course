@@ -310,3 +310,5 @@ public class WinTrigger : MonoBehaviour
 - Работа с Триггерами
 - Работа с Рендерингом
 - Спавн и удаление объектов
+
+[Github ссылка на готовый Flappy Bird.](https://github.com/TrueHopolok/unity_flappy_bird)
