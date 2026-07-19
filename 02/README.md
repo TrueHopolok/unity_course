@@ -10,6 +10,8 @@
 
 3. Трубы и Спавн Prefab-ов
 
+4. Добавляем счёт
+
 ## 1. Prefab-ы и KillArea
 
 ### 1.1. Что такое Prefab-ы
@@ -194,6 +196,9 @@ public class Tube : MonoBehaviour
 
 Тут надо создать таймер по окончанию которого будет спавнится труба с рандомным Offset-ом.
 
+Вначале в игровую сцену добавляем пустой GameObject и сдвигаем на право за границу экрана.
+Далее добавляем ему скрипт `TubeSpawner`.
+
 ```c#
 using UnityEngine;
 
@@ -223,3 +228,75 @@ public class TubeSpawner : MonoBehaviour
 В этот момент игра по сути готова. Геймплей есть.
 Хотелось бы ещё очки считать, чтобы была цель и игра готово.
 Да без полиша, но пока что он не нужен.
+
+Как реализовывать будем?
+Нужно 2 объекта - счётчик и триггер для получения очков.
+
+### 4.1. Счётчик
+
+ЛКМ по иерархие сцены, добавить `UI (canvas) -> Text`.
+Тут будет работа с `Canvas`.
+Переназавём `Text` в `Score` для удобства, переместим его наверх.
+Добавим текст как пример, для понимания как текст будет расположен `Score: %d`.
+Теперь добавим скрипт, который по вызову метода увеличивает счёт.
+
+```c#
+using TMPro;
+using UnityEngine;
+
+public class Score : MonoBehaviour
+{
+    TMP_Text text;
+    int score = 0;
+
+    void Awake()
+    {
+        text = GetComponent<TMP_Text>();
+        if (!text)
+        {
+            Debug.LogError("Text not found");
+            return;
+        }
+        text.text = "Score: 0";
+    }
+
+    public void Increment()
+    {
+        score++;
+        text.text = $"Score: {score}";
+    }
+}
+
+```
+
+### 4.2. Триггер прогресса
+
+Создаём объект в трубах `WinTrigger` (можно и не делать префаб).
+Добавляем ему `BoxCollider2D` (с IsTrigger=true) и скрипт `WinTrigger`.
+Перед редактированием, расширяем коллайдер чтобы он заполнял от верхней трубы до нижней и отпционально уменьшаем коллайдер в ширину.
+
+```c#
+using UnityEngine;
+
+public class WinTrigger : MonoBehaviour
+{
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            GameObject obj = GameObject.Find("Score"); // slow, but sometimes useful
+            if (!obj)
+            {
+                Debug.LogError("Score not found");
+                return;
+            }
+            if (obj.TryGetComponent<Score>(out Score text))
+            {
+                text.Increment();
+            }
+        }
+    }
+}
+```
+
+Теперь Flappy Bird полностью играбелен.
