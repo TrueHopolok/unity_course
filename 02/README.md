@@ -8,6 +8,8 @@
 
 2. Обновляем птичку для геймовера
 
+3. Трубы и Спавн Prefab-ов
+
 ## 1. Prefab-ы и KillArea
 
 ### 1.1. Что такое Prefab-ы
@@ -134,3 +136,90 @@ public class BirdDeath : MonoBehaviour
 ```
 
 Не забываем раскомментировать код в `KillArea` для вызова `Die` метода и готово. Птичка имеет Game Over.
+
+Также можно добавить 2ой `KillArea` чтобы у нас появился как пол так и потолок.
+
+## 3. Трубы и Спавн Prefab-ов
+
+### 3.1. Как добавить трубы?
+
+Вначале подумаем, что они должны делать.
+
+1. Они состоят из двух `KillArea`, что означает, что сама труба это отдельный объект содержащий 2 `KillArea`.
+
+2. Они двигаются в лево, что можно легко реализовать с помощью скрипта.
+
+3. По середине они имеют триггер для добавления очков (его мы реализуем позже).
+
+4. Они спавнятся бесконечно, что означает, что сами трубы это Prefab-ы, которые будут спавнится от `TubeSpawner` объекта.
+
+Начнём реализацию с каждого пункта по порядку пока что пропуская 3ий пункт.
+
+### 3.2. `Tube` prefab
+
+В ранее созданую директорию `Prefabs` добавляем новый prefab `Tube` и открываем его.
+
+Добавляем 2 `KillArea`. Важно, чтобы мы расширили как коллайдер так и текстуру очень далеко наверх и вниз.
+Тут как раз можно поигратся с параметрами, которые можно изменить у Prefab-ов.
+Также как тренировка, поменяем цвет трубы и слой рендера на -1 (чтобы был позади всех других объектов).
+
+Не забываем добавить `Tube` на игровую сцену и протестить размеры.
+
+### 3.3. `Tube` script
+
+Теперь добавим скрипт который двигает трубу на лево и деспавнит её, если выходит очень далеко.
+
+```c#
+using UnityEngine;
+
+public class Tube : MonoBehaviour
+{
+    [SerializeField] float movementSpeed = 4f;
+    [SerializeField] float outOfBounds = -20f;
+
+    void FixedUpdate()
+    {
+        transform.position = transform.position + new Vector3(-movementSpeed * Time.fixedDeltaTime, 0, 0);
+        if (transform.position.x < outOfBounds)
+        {
+            Destroy(gameObject); // destroy itself
+        }
+    }
+}
+```
+
+`RigidBody2D` не нужен, так как трубы просто двигаются на лево и не имеют сложной коллизии.
+
+### 3.4. `TubeSpawner`
+
+Тут надо создать таймер по окончанию которого будет спавнится труба с рандомным Offset-ом.
+
+```c#
+using UnityEngine;
+
+public class TubeSpawner : MonoBehaviour
+{
+    [SerializeField] GameObject tubePrefab;
+    [SerializeField] float verticalSpread = 2f;
+    [SerializeField] float targetSpawnTime = 2f;
+    float timeSinceLastSpawn = 0f;
+
+    void Update()
+    {
+        timeSinceLastSpawn += Time.deltaTime;
+        if (timeSinceLastSpawn >= targetSpawnTime)
+        {
+            timeSinceLastSpawn = 0f;
+            GameObject inst = Instantiate(tubePrefab);
+            float verticalOffset = Random.Range(-verticalSpread, verticalSpread);
+            inst.transform.position = transform.position + new Vector3(0, verticalOffset, 0);
+        }
+    }
+}
+```
+
+## 4. Добавляем счёт
+
+В этот момент игра по сути готова. Геймплей есть.
+Хотелось бы ещё очки считать, чтобы была цель и игра готово.
+Да без полиша, но пока что он не нужен.
