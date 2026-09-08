@@ -319,4 +319,4 @@ public class WinTrigger : MonoBehaviour
 2. Добавить новый тип трубы, которая двигается также вертикально.
 3. Добавить кнопку для рестарта игры.
 
-[Github ссылка на выполненные задания.](https://github.com/TrueHopolok/unity_flappy_bird)
+[Github ветка с выполненными заданиями.](https://github.com/TrueHopolok/unity_flappy_bird/tree/hw-completed)
