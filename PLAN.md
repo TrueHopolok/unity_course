@@ -1,5 +1,7 @@
 # План семестра по занятиям
 
+## Вводные лекции Unity и Game Design
+
 - [01](01_flappy_bird) Делаем Flappy Bird, знакомимся с интерфейсом движка и языком программирования C#.
 
 - [02]() Делаем 2D Platformer. Знакомимся с физикой движка и написанием сложного multi-state контроллера персонажа с анимациями.
@@ -7,6 +9,8 @@
 - [03]() Делаем Top Down 2D Bullet Hell. Знакомимся с написанием ИИ врагов и паттерном Object Pooling.
 
 - [04](04_game_design_basics) Вводная лекция в Game Design, далее обсуждение и проектирование идей студентов.
+
+## Главные элементы игры
 
 - [05]() Difficulty Curve and Flow State + Tilemap-ы если не было их на 2ом занятие.
 
@@ -16,13 +20,19 @@
 
 - `08` **Milestone 1** - сделан Core игры. Оценка её и проверка на Scope Creep.
 
-- [09]() Game feel and Player Feedback + Audio Systems, ScreenShake, Particles. Если UI не был рассказан на 7ом занятие - рассказать здесь, сдвинув 9 и 10 на одно занятие вперёд.
+## Визуал и ощущение от игры
+
+Если UI не был рассказан на 7ом - рассказать здесь вместо запланированной темы, а 9 и 10 сдвинуть на 10 и 11.
+
+- [09]() Game feel and Player Feedback + Audio Systems, ScreenShake, Particles.
 
 - [10]() Продолжение прошлой темы, но теперь про Шейдеры.
 
 - [11]() Тема по запросу студентов или TODO (например углубление в particles?).
 
 - `12` **Milestone 2** - сделан MVP. Оценка её.
+
+## Полировка и публикация игры
 
 - [13]() Playtesting, Accessibility and Persistence + Save files, Player prefs.
 
