@@ -1,6 +1,8 @@
 # Лекция 1 - 1
 
-1ая лекция имеет много потенциально не очень нужной информации (4.4. глава). Возмонжо стоит что то не рассказывать или рассказать поверхостно.
+Делаем Flappy Bird, знакомимся с интерфейсом движка и языком программирования C#.
+
+Лекция имеет много потенциально не очень нужной информации (4.4. глава). Возмонжо стоит что то не рассказывать или рассказать поверхостно.
 
 ## Темы урока
 
@@ -99,8 +101,8 @@ Layout можно кастоматизировать. Я советую выбр
 
 Инфа взята и обобщена из официального [Источника](https://unity.com/how-to/naming-and-code-style-tips-c-scripting-unity#fields-and-variables).
 
-- `PascalCase` - public fields and methods
-- `camelCase` - private fields and methods, local variables
+- `PascalCase` - public fields and any methods
+- `camelCase` - private fields and local variables
 - `IAnimal` - prefix `I` for interfaces
 - `m_field` - [optional] prefix `m_` for any non-static fields (both private and public)
 - `s_field` - [optional] prefix `s_` for any static fields (both private and public)
@@ -240,7 +242,7 @@ public class IntWithReset : IResetable, IEquatable<IntWithReset>
 
 Отлично, теперь познакомившись поближе с синтаксисом, можно начать работать над кодом птички. Начнём с полёта.
 
-Но перед этим настроем Input. Надо найти файл InputSystem_Actions и нажать в нём - создать C# класс. До этого можно переназвать файл как InputControls.
+Но перед этим настроем Input. Надо найти файл `InputSystem_Actions` и нажать в нём - создать C# класс. До этого можно переназвать файл как `InputControls`.
 
 ```c#
 using UnityEngine;
