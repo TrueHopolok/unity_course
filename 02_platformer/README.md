@@ -66,6 +66,7 @@ InputAction moveAction;
 void Awake()
 {
     controls = new InputControls();
+    controls.Enable();
     moveAction = controls.Player.Move;
 }
 
@@ -92,6 +93,7 @@ bool jumpJustReleased = false;
 void Awake()
 {
     controls = new InputControls();
+    controls.Enable();
     jumpAction = controls.Player.Jump;
 }
 
