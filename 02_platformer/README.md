@@ -25,7 +25,7 @@
 
 1. В `Prefabs` директории создаём `RMB -> Create -> Scenes -> Prefab`.
 2. Добавляем ему `Sprite Renderer`. В нём в поле `Sprite` выбираем `Square` (если его не видно, то отметьте галочку для просмотра встроенных спрайтов).
-3. Добавляем ему `RigibBody2D` и `BoxCollider2D`.
+3. Добавляем ему `RigibBody2D` и `BoxCollider2D`, а также устанавливаем `Freeze rotation Z axis` как `true` у `RigibBody2D`. Пояснения в след. секциях.
 
 Далее добавим его на главную сцену. Если запустить сцену, то заметим что игрок появляется, но падает бесконечно. Добавим пол, чтобы предотвратить это - `Scene Hierarchy -> RMB -> 2D objects -> Physics -> Static Object`.
 
@@ -38,6 +38,156 @@
 
 Я предлагаю использовать 1ый вариант. После его применения проблема разрешается и мы готовы преступать к следующему шагу.
 
-### 2.2. Программирование передвижения игрока
+### 2.2. Обзор на систему ввода в движке
 
-// todo
+В этой секции фокусируемся на том, как точно работает `InputSystem_Actions` или подругому - новая система ввода Unity.
+
+Мы переназвали эту систему как `InputControls` для удобства. Как с ней работать?
+Система обновляется и получает значения каждый кадр (обычный `Update`, а не `FixedUpdate`).
+
+Это создаёт небольший трудности, так как ввод нам надо получать из `Update`, а потом применять его к физике в `FixedUpdate`.
+Решение есть и для каждого типа ввода он разный.
+
+Есть 2 типа ввода:
+
+- Discrete input (дискретный ввод) - одно нажатие кнопки равносильно одному действию. Например прыжок.
+- Analog input (продолжительный ввод) - ввод считывается всё время. Например стик на джойстике для движение персонажа может быть от -1 до 1 значений, где -1 это лево, а 1 это право.
+
+### 2.3. Аналоговый ввод
+
+Аналоговый ввод не требует специальной обаботки. Так как нас интересует текущее состояние ввода, мы можем ничего не делать в `Update` методе и напрямую прочитать значение.
+
+Делается это так:
+
+```c#
+InputControls controls;
+InputAction moveAction;
+
+void Awake()
+{
+    controls = new InputControls();
+    moveAction = controls.Player.Move;
+}
+
+void FixedUpdate()
+{
+    moveAction.ReadValue<Vector2>(); // возвращает вектор для WASD ввода
+}
+```
+
+В эту же категорию относится также текущее значение дискретного ввода. Проще говоря - нажата ли кнопка прыжка или нет в этот момент.
+
+### 2.4. Дискретный ввод
+
+Дискретный ввод чуть сложнее. Мы обрабатываем и сохраняем события в `Update`, после чего читаем и обнуляем ввод в `FixedUpdate`.
+
+Делается это так:
+
+```c#
+InputControls controls;
+InputAction jumpAction;
+bool jumpJustPressed = false;
+bool jumpJustReleased = false;
+
+void Awake()
+{
+    controls = new InputControls();
+    jumpAction = controls.Player.Jump;
+}
+
+void Update()
+{
+    jumpJustPressed = jumpJustPressed || jumpAction.wasPressedThisFrame();
+    jumpJustReleased = jumpJustReleased || jumpAction.wasReleasedThisFrame();
+}
+
+void FixedUpdate()
+{
+    // use jumpJustPressed and jumpJustReleased
+    jumpJustPressed = false;
+    jumpJustReleased = false;
+}
+```
+
+### 2.5. Простая версия кода игрока
+
+Зная теперь как обрабатывать ввод можно написать простой контроллер игрока.
+
+```c#
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMovement : MonoBehaviour
+{
+    InputControls controls;
+    InputAction jumpAction;
+    InputAction moveAction;
+    Rigidbody2D body;
+    bool isGrounded;
+    bool jumpJustPressed = false;
+    bool jumpJustReleased = false;
+    [SerializeField] float jumpForce = 15f;
+    [SerializeField] float gravityForce = 25f;
+    [SerializeField] float horizontalVelocity = 10f;
+
+    void Awake()
+    {
+        controls = new InputControls();
+        controls.Enable();
+        jumpAction = controls.Player.Jump;
+        moveAction = controls.Player.Move;
+        body = GetComponent<Rigidbody2D>();
+        body.gravityScale = 0f; // disable natural gravity, since we will control it manually
+    }
+
+    void Update()
+    {
+        jumpJustPressed = jumpJustPressed || jumpAction.WasPressedThisFrame();
+    }
+
+    void FixedUpdate()
+    {
+        HandleVerticalMovement();
+        HandleHorizontalMovement();
+    }
+
+    void HandleVerticalMovement()
+    {
+        // Jump if button was pressed
+        if (jumpJustPressed)
+        {
+            body.linearVelocityY = jumpForce;
+        }
+
+        // Apply gravity
+        body.linearVelocityY -= gravityForce * Time.fixedDeltaTime;
+
+        // Reset jump button in any case
+        jumpJustPressed = false;
+    }
+
+    void HandleHorizontalMovement()
+    {
+        float direction = moveAction.ReadValue<Vector2>().x;
+        body.linearVelocityX = direction * horizontalVelocity;
+    }
+
+    void OnEnable()
+    {
+        controls.Enable();
+    }
+
+    void OnDisable()
+    {
+        controls.Disable();
+    }
+
+    void OnDestroy()
+    {
+        controls.Dispose();
+    }
+}
+```
+
+Заметим, что он может прыгать постоянно, даже в воздухе.
+Но перед тем, как мы попытаемся это исправить, поговорим о том, как работает физике в движке Unity.
