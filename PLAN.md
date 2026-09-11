@@ -6,7 +6,7 @@
 
 - [02](./02_platformer/) Делаем 2D Platformer. Знакомимся с физикой движка и написанием сложного multi-state контроллера персонажа с анимациями и камерой.
 
-- [03](./03_bullet_hell/) Делаем Top Down 2D Bullet Hell. Знакомимся с написанием ИИ врагов и паттерном Object Pooling.
+- [03](./03_bullet_hell/) Делаем Top Down 2D Bullet Hell. Знакомимся с physics layers, написанием ИИ врагов и паттерном Object Pooling.
 
 - [04](./04_game_design_basics/) Вводная лекция в Game Design, далее обсуждение и проектирование идей студентов.
 
