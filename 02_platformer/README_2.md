@@ -12,10 +12,25 @@
 
 1. Добавить триггер коллайдер под игроком. В такой случае, если игрок не падает больше и коллайдер обнаружил коллизию, то мы можем сказать, что игрок находится на земле.
 2. Этот способ по своей сути идентичен прошлому, но вместо дополнительного коллайдера мы можем добавить raycast-ы.
+3. Добавить слой коллизии у пола и детектить именно его для проверки. Но слои физики рассмотрим на занятиях позже.
 
 ### 1.1. Решение через коллайдер
 
-// todo
+````c#
+void UpdateJumpStates_ColliderVariant()
+{
+    const float checkSize = 0.02f;
+
+    Vector2 hitboxPosition = transform.position;
+    hitboxPosition += hitbox.offset;
+    Vector2 hitboxSize = hitbox.size;
+
+    // 0.01f needed to avoid border collission with player hitbox
+    hitboxPosition.y -= hitboxSize.y * (0.5f + checkSize / 2) + 0.01f;
+    hitboxSize.y = hitboxSize.y * checkSize;
+    isGrounded = Mathf.Approximately(body.linearVelocityY, 0f) && Physics2D.OverlapBox(hitboxPosition, hitboxSize, 0f) != null;
+}
+```
 
 ### 1.2. Что такое Raycast-ы и решение с ними
 
@@ -48,3 +63,4 @@
 // todo
 
 [Github ветка с выполненными заданиями.](https://github.com/TrueHopolok/unity_platformer/tree/hw-completed)
+````
