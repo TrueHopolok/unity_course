@@ -16,7 +16,7 @@
 
 ### 1.1. Решение через коллайдер
 
-````c#
+```c#
 void UpdateJumpStates_ColliderVariant()
 {
     const float checkSize = 0.02f;
@@ -63,4 +63,7 @@ void UpdateJumpStates_ColliderVariant()
 // todo
 
 [Github ветка с выполненными заданиями.](https://github.com/TrueHopolok/unity_platformer/tree/hw-completed)
-````
+
+```
+
+```
