@@ -23,7 +23,7 @@
 ```c#
 RigidBody2D body = GetComponent<Rigidbody2D>();
 BoxCollider2D hitbox = GetComponent<BoxCollider2D>();
-const int checkSize = 0.02f;
+const float checkSize = 0.02f;
 
 void UpdateJumpStates_ColliderVariant()
 {
@@ -48,7 +48,7 @@ void UpdateJumpStates_ColliderVariant()
 
 Альтернативное решение это использование RayCast-ов. Боятся не надо, это не RayTraycing. RayCast создаёт луч (Ray) и делаем проверку на коллизию (Cast).
 
-В этой ситуации ними чуть больше возни и не факт что дают буст перфоманса, однако часто они являются незаменимыми помошниками. Например FPS игры делают стрельбу с помощью HitScan-ов, которые как раз и являются RayCast-ами.
+В этой ситуации ними чуть больше возни и не факт что дают буст производительности, однако часто они являются незаменимыми помошниками. Например FPS игры делают стрельбу с помощью HitScan-ов, которые как раз и являются RayCast-ами.
 
 Создать RayCast можно с помощью `Physics2D.Raycast(pos, dir, length)`.
 
@@ -57,7 +57,7 @@ void UpdateJumpStates_ColliderVariant()
 ```c#
 RigidBody2D body = GetComponent<Rigidbody2D>();
 BoxCollider2D hitbox = GetComponent<BoxCollider2D>();
-const int checkSize = 0.02f;
+const float checkSize = 0.02f;
 const int raycastAmount = 5;
 
 void UpdateJumpStates_RaycastVariant()
@@ -86,9 +86,9 @@ void UpdateJumpStates_RaycastVariant()
 }
 ```
 
-### 1.3. Улучшеный код игрока
+### 1.3. Улучшенный код игрока
 
-Суммируя всё выше сказанное, вот обновлённая версия игрока. Тут также есть дополнительные улучшения в плане управления (вариативная высота прыжка). По сути самое важно это обратить внимание на `HandleVerticalMovement` метод.
+Суммируя всё выше сказанное, вот обновлённая версия игрока. Тут также есть дополнительные улучшения в плане управления (вариативная высота прыжка). По сути самое важное это обратить внимание на `HandleVerticalMovement` метод.
 
 ```c#
 using UnityEngine;
@@ -261,13 +261,13 @@ public class PlayerMovement : MonoBehaviour
 
 ### 2.1. Параметры
 
-Сама по себе Камера это такой же GameObject. Он также имеет transform и может двигаться. Но у камеры есть дополнительных параметров, которые очень нам пригодятся.
+Сама по себе Камера это такой же GameObject. Он также имеет transform и может двигаться. Но у камеры есть дополнительные параметры, которые очень нам пригодятся.
 
 - Size - размер или зум камеры.
-- Priority - если есть несколько активных камер, то камера с наивысшим приоритетом будет показываться. У MainCamera-ы по дефолту приоритет -1, а у ново-созданной приоритет 0.
-- Отсутвие камер показывает чёрный экран.
+- Priority - если есть несколько активных камер, то камера с наивысшим приоритетом будет показываться. У MainCamera-ы по дефолту приоритет -1, а у новосозданной приоритет 0.
+- Отсутствие камер показывает чёрный экран.
 - Background color - если нет игрового объекта это и будет цвет который рендерится. По дефолту синий.
-- AudioListener - если включен, то именно эта камера будет получать и выводить звук игроку. Если есть несколько активных камер с включеными AudioListener-ами, то появится Warning, поэтому за этим надо обязательно следить.
+- AudioListener - если включен, то именно эта камера будет получать и выводить звук игроку. Если есть несколько активных камер с включёнными AudioListener-ами, то появится Warning, поэтому за этим надо обязательно следить.
 
 ### 2.2. Камера следует за игроком
 
@@ -282,7 +282,8 @@ public class PlayerMovement : MonoBehaviour
 1. Удаляем `MainCamera` с нашей сцены. Мы её заменим нашей камерой.
 2. `Prefabs -> RMB -> Create -> Scene -> Prefab`.
 3. Добавляем `Camera` и `AudioListener` компоненты.
-4. Создаём и добавляем скрипт `CameraController`.
+4. Выставляем объекту тег `MainCamera`. Нам важно это будет чуть позже.
+5. Создаём и добавляем скрипт `CameraController`.
 
 ```c#
 using UnityEngine;
@@ -306,14 +307,14 @@ public class CameraController : MonoBehaviour
 }
 ```
 
-Проблема скрипта в поиске цели за которой надо следить. Если это будет делать камера когда цель становится невалидной, то это уничтожит перфоманс. Решеине вызывать один раз и только в игроке.
+Проблема скрипта в поиске цели за которой надо следить. Если это будет делать камера когда цель становится невалидной, то это уничтожит производительность. Решение вызывать один раз и только в игроке.
 
-Создаём и добавляем игроку скрипт `PlayerCameraConector`.
+Создаём и добавляем игроку скрипт `PlayerCameraConnector`.
 
 ```c#
 using UnityEngine;
 
-public class PlayerCameraConector : MonoBehaviour
+public class PlayerCameraConnector : MonoBehaviour
 {
     void Start()
     {
@@ -326,7 +327,7 @@ public class PlayerCameraConector : MonoBehaviour
 }
 ```
 
-P.S. На досуге можно либо скинуть статью либо рассказать про плагин [Cinemachine](https://docs.unity3d.com/Packages/com.unity.cinemachine@2.3/manual/index.html), который крайне много имеет встроенных вещей и инструментов для работы с камерами.
+P.S. На досуге можно либо скинуть статью либо рассказать про плагин [Cinemachine](https://docs.unity3d.com/Packages/com.unity.cinemachine@6.6/manual/index.html), который крайне много имеет встроенных вещей и инструментов для работы с камерами.
 
 ## 3. Анимации
 
