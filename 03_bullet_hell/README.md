@@ -39,7 +39,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] float movementSpeed = 3f;
+    [SerializeField] float movementSpeed = 5f;
     InputControls controls;
     InputAction moveAction;
     Rigidbody2D body;
@@ -79,31 +79,33 @@ public class PlayerController : MonoBehaviour
 // todo пуля префаб (render layer) + спавн пули из центра спрайта игрока + диспавн пули при столкновение
 
 ```c#
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-// includes only additions to attacking, remaining code is there as well
-public class PlayerController : MonoBehaviour
+public class PlayerAttack : MonoBehaviour
 {
-    //* Attacking properties
+    [SerializeField] GameObject playerBulletPrefab;
+    [SerializeField] bool attackAutomaticaly = false;
+    InputControls controls;
     InputAction attackAction;
     bool attackQueued = false;
-    [SerializeField] bool attackAutomaticaly = false;
-    [SerializeField] GameObject playerBulletPrefab;
 
-   void Update()
+    void Awake()
+    {
+        controls = new InputControls();
+        attackAction = controls.Player.Attack;
+    }
+
+    void Update()
     {
         attackQueued = attackQueued || attackAutomaticaly || attackAction.WasPressedThisFrame();
     }
 
     void FixedUpdate()
     {
-        if (attackQueued) ShootBullet();
+        if (!attackQueued) return;
         attackQueued = false;
-    }
 
-    void ShootBullet()
-    {
         GameObject obj = Instantiate(playerBulletPrefab, transform.position, transform.rotation);
         PlayerBullet script = obj.GetComponent<PlayerBullet>();
         if (script == null) return;
@@ -118,6 +120,22 @@ public class PlayerController : MonoBehaviour
 
         // get mouse position relative to current object
         script.dir = Vector2.Normalize(mouseWorldPos - transform.position);
+    }
+
+
+    void OnEnable()
+    {
+        controls.Enable();
+    }
+
+    void OnDisable()
+    {
+        controls.Disable();
+    }
+
+    void OnDispose()
+    {
+        controls.Dispose();
     }
 }
 
