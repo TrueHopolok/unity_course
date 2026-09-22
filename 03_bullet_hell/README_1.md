@@ -1,6 +1,6 @@
-# Лекция 3
+# Лекция 3 - 1
 
-Делаем Top Down 2D Bullet Hell. Знакомимся с physics layers, написанием ИИ врагов и паттерном Object Pooling.
+Делаем Top Down 2D Bullet Hell. Знакомимся с physics layers, идеей компонент и event-ами.
 
 ## Темы Урока
 
@@ -8,24 +8,15 @@
 
 2. Пишем скрипт игрока
 
+3. Компонента здоровья
+
 ## 1. Создаём и настраиваем проект
 
 1. Открываем Unity Hub и создаём Universal 2D проект.
 2. Такие файлы как `UniversalRP`, `InputSystem_Actions` и т.д. переносим в директорию `Settings`
-3. Переназываем файл `InputSystemActions` в `InputControls` как мы делали на прошлом занятие.
+3. Переименовываем файл `InputSystemActions` в `InputControls` как мы делали на прошлом занятие.
 4. Генерируем класс `InputControls` для последующей работы с ним.
-5. В директории `Assets` добавляем ещё 2 директории - `Prefabs` и `Scripts` для prefab-ов и исходного кода соответсвено.
-
-## План
-
-3. Создаём компоненту здоровья (для игрока делаем 2 хп, чтобы не думать про health bar). Добавляем и рассказываем про Event-ы.
-4. Смотрим на то, что пуля ранит игрока. Добавляем слой физики.
-5. Создаём врага, который следует за игроком и стреляем.
-6. Рассказываем про FSM и как пример приводим врага, которого можно добавить - идёт за игроком но на расстояние останавливается и стреляет очередью.
-7. Добавляем спавнер врагов (спавним вокруг арены).
-8. Добавляем анимацию игроку - idle, moving, damaged.
-9. Добавляем анимацию врагам - moving, damaged and mb dead (with despawn afterwards).
-10. Делаем домашку какую либо, например рестарт на смерти, счётчик убийств, секундомер с момента спавна.
+5. В директории `Assets` добавляем ещё 2 директории - `Prefabs` и `Scripts` для prefab-ов и исходного кода соответственно.
 
 ## 2. Пишем скрипт игрока
 
@@ -67,7 +58,7 @@ public class PlayerController : MonoBehaviour
         controls.Disable();
     }
 
-    void OnDispose()
+    void OnDestroy()
     {
         controls.Dispose();
     }
@@ -85,7 +76,7 @@ using UnityEngine.InputSystem;
 public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] GameObject playerBulletPrefab;
-    [SerializeField] bool attackAutomaticaly = false;
+    [SerializeField] bool attackAutomatically = false;
     InputControls controls;
     InputAction attackAction;
     bool attackQueued = false;
@@ -98,7 +89,7 @@ public class PlayerAttack : MonoBehaviour
 
     void Update()
     {
-        attackQueued = attackQueued || attackAutomaticaly || attackAction.WasPressedThisFrame();
+        attackQueued = attackQueued || attackAutomatically || attackAction.WasPressedThisFrame();
     }
 
     void FixedUpdate()
@@ -133,13 +124,13 @@ public class PlayerAttack : MonoBehaviour
         controls.Disable();
     }
 
-    void OnDispose()
+    void OnDestroy()
     {
         controls.Dispose();
     }
 }
 
-public class PlayerBullet : MonoBehaviour
+public class Bullet : MonoBehaviour
 {
     [SerializeField] public int dmg = 1;
     [SerializeField] public float speed = 10f;
@@ -169,7 +160,7 @@ public class PlayerBullet : MonoBehaviour
 
 1. Сверху в инспекторе каждого объекта есть параметр `Layer` - слой. Параметр означает, на каком слою находится коллайдеры объекта. Сам слой это один бит. Всего слоёв может быть 32 как битов в int-е.
 2. Для добавления нового слоя - `Edit -> Project Settings -> Tags and Layers` или в инспекторе объекта при выборе слоя нажать `Add Layer...`.
-3. Теперь самое важное понятие, что с чем сталкивается. Это можно настроить послойно - `Edit -> Project Settings -> Physics2D -> Layer Collission Matrix`.
+3. Теперь самое важное понятие, что с чем сталкивается. Это можно настроить послойно - `Edit -> Project Settings -> Physics2D -> Layer Collision Matrix`.
 4. Также можно добавить исключения в самом коллайдере.
    - `Include Layers` - какие слои точно надо рассмотреть вне зависимости от матрицы слоёв.
    - `Exclude Layers` - какие слои точно надо игнорировать вне зависимости от матрицы слоёв.
@@ -180,6 +171,10 @@ public class PlayerBullet : MonoBehaviour
 ## 3. Компонента здоровья
 
 // todo Event-ы + компонента со здоровьем + при смерти деспавн, потому что могу
+
+### 3.1. Почему нам нужна компонента, как её реализовывать и что такое Event-ы
+
+### 3.2. Пишем скрипт для компоненты и добавляем её в игрока
 
 ```c#
 using System;
@@ -211,13 +206,13 @@ public class HealthComponent : MonoBehaviour
     public void TakeDamage(int dmg)
     {
         if (health <= 0 || dmg <= 0) return;
-        health -= dmg;
+        health = Mathf.Max(health - dmg, 0);
         if (health > 0) Damaged?.Invoke();
         else Died?.Invoke();
     }
 }
 
-// this part goes to both scripts
+// this part goes to both player scripts
 {
     void Start()
     {
@@ -231,3 +226,56 @@ public class HealthComponent : MonoBehaviour
     }
 }
 ```
+
+### 3.3. Тестируем компоненту на враге Dummy
+
+```c#
+using UnityEngine;
+
+public class DummyController : MonoBehaviour
+{
+    HealthComponent health;
+
+    void Awake()
+    {
+        health = GetComponent<HealthComponent>();
+        health.Damaged += OnDamaged;
+        health.Died += OnDeath;
+    }
+
+    void OnDamaged()
+    {
+        Debug.Log(string.Format("HP: {0} / {1} = {2}%", health.GetHealth(), health.GetMaxHealth(), health.GetHealth() * 100 / health.GetMaxHealth()));
+    }
+
+    void OnDeath()
+    {
+        health.Damaged -= OnDamaged;
+        health.Died -= OnDeath;
+        OnDamaged();
+        Destroy(gameObject);
+    }
+}
+
+// finish collision handling in Bullet script
+public class Bullet : MonoBehaviour
+{
+   void OnCollisionEnter2D(Collision2D collision)
+   {
+      GameObject obj = collision.gameObject;
+      HealthComponent health = obj.GetComponent<HealthComponent>();
+      if (health) health.TakeDamage(dmg);
+      Destroy(gameObject); // despawn self
+   }
+}
+```
+
+## Итого
+
+На этом 1ую часть лекции можно закончить.
+По итогу дети должны были научится:
+
+- Написать игрока
+- Написать стрельбу
+- Понять что такое Event-ы
+- Написать компоненту здоровья
