@@ -30,9 +30,9 @@
 
 **Unity компоненты:**
 
-- SpriteRenderer - тут я поменял бы цвет на жёлтый, и размеры 0.5 scale.
-- BoxCollider2D
-- RigidBody2D - тут отключаем гравитацию, блокируем Z-rotation, а далее создаём и добавляем PhysicsMaterial2D для отключения трения (вспоминаем прошлое занятие и стлокновение со стенками).
+- `SpriteRenderer` - тут я поменял бы цвет на жёлтый, и размеры 0.5 scale.
+- `BoxCollider2D`
+- `RigidBody2D` - тут отключаем гравитацию, блокируем Z-rotation, а далее создаём и добавляем `PhysicsMaterial2D` для отключения трения (вспоминаем прошлое занятие и стлокновение со стенками).
 
 Про здоровье стоит подумать отдельно, пока что займёмся передвижением и стрельбой.
 
@@ -44,7 +44,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] float movementSpeed = 5f;
     InputControls controls;
@@ -79,9 +79,10 @@ public class PlayerController : MonoBehaviour
         controls.Dispose();
     }
 }
+
 ```
 
-Далее просто раставляем стенки вокруг игрока добавив Static Sprite-ы и готово. Запускаем и проверяем работает ли.
+Далее просто расставляем стенки вокруг игрока добавив Static Sprite-ы и готово. Запускаем и проверяем работает ли.
 
 ### 2.2. Добавляем игроку стрельбу
 
@@ -90,9 +91,9 @@ public class PlayerController : MonoBehaviour
 Начнём с создания префаба пули игрока.
 Добавляем ему следующие компоненты:
 
-- SpriteRenderer - сделаем зелёный кружок. Уменьшим scale объекта до 0.2. Также, чтобы пуля не было видна над игроком, меняем Order in Layer на -1.
-- CircleCollider2D
-- RigidBody2D - отключаем гравитацию и я также заблокировал Z-rotation.
+- `SpriteRenderer` - сделаем зелёный кружок. Уменьшим scale объекта до 0.2. Также, чтобы пуля не было видна над игроком, меняем `Order in Layer` на -1.
+- `CircleCollider2D`
+- `RigidBody2D` - отключаем гравитацию и я также заблокировал Z-rotation.
 
 Далее пишем 2 скрипта. Первый для полёта пули, второй для стрельбы этой пули из игрока.
 
@@ -123,7 +124,11 @@ public class Bullet : MonoBehaviour
         Destroy(gameObject); // despawn self
     }
 }
+```
 
+```c#
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -150,7 +155,7 @@ public class PlayerAttack : MonoBehaviour
         attackQueued = false;
 
         GameObject obj = Instantiate(playerBulletPrefab, transform.position, transform.rotation);
-        PlayerBullet script = obj.GetComponent<PlayerBullet>();
+        Bullet script = obj.GetComponent<Bullet>();
         if (script == null) return;
 
         // get mouse position on screen, but it may differ in the world
@@ -204,13 +209,44 @@ public class PlayerAttack : MonoBehaviour
 
 На будущее также создадим слой Enemy, с точно таким же условие игнорирования объектов слоя Enemy.
 
-Тестим пулю, теперь она должна отлично работать и лететть до стен карты.
+Тестим пулю, теперь она должна отлично работать и лететь до стен карты.
 
 ## 3. Компонента здоровья
 
-// todo Event-ы + компонента со здоровьем + при смерти деспавн, потому что могу
-
 ### 3.1. Почему нам нужна компонента, как её реализовывать и что такое Event-ы
+
+Unity любит композицию, то есть создавать и использовать компоненты вместо наследования.
+Это позволяет многократно использовать и смешивать разные компоненты при этом не заставляя добавлять лишний overhead который идёт с наследованием (пример плохого наследования Entity has health -> Entity killable / Entity invincible).
+
+Тут как раз подходит реализация здоровья как компоненты.
+
+Что нужно такой компоненте - макс здоровье, текущее здоровье и метод для вычета здоровья.
+Тут стоит задать вопрос детям - а как по простому соединить компоненты между собой?
+Зачем, например для того, чтобы отключить стрельбу на секунду при получении урона или отключить инпут при смерти, чтобы проиграть анимацию смерти, а не сразу деспавнить объект.
+
+Для этого существуют Event-ы или по русски События. На первый взгляд очень не простая вещь, однако на самом деле это очень простой механизм позволяющий разным скриптам активно и быстро общаться между собой.
+
+В любой момент в коде функции могут подписаться на событие. Далее функции будут выполняться каждый раз, когда событие было вызвано.
+
+```c#
+// Объявление события
+public event Action OnDeath;
+
+// Вызов события, ничего не выполнилось
+OnDeath?.Invoke();
+
+// Подписка
+health.OnDeath += HandleDeath;
+
+// Вызов события, выполнилась функция HandleDeath
+OnDeath?.Invoke();
+
+// Отписка (обязательно надо поставить перед удалением объекта, так как иначе это leaked memory)
+health.OnDeath -= HandleDeath;
+
+// Вызов события, ничего не выполнилось
+OnDeath?.Invoke();
+```
 
 ### 3.2. Пишем скрипт для компоненты и добавляем её в игрока
 
@@ -249,8 +285,30 @@ public class HealthComponent : MonoBehaviour
         else Died?.Invoke();
     }
 }
+```
 
-// this part goes to both player scripts
+```c#
+using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    void Start()
+    {
+        GetComponent<HealthComponent>().Died += OnDeath; // subscribe
+    }
+
+    void OnDeath()
+    {
+        GetComponent<HealthComponent>().Died -= OnDeath; // unsubscribe
+        enabled = false;
+    }
+}
+```
+
+```c#
+using UnityEngine;
+
+public class PlayerAttack : MonoBehaviour
 {
     void Start()
     {
@@ -266,6 +324,17 @@ public class HealthComponent : MonoBehaviour
 ```
 
 ### 3.3. Тестируем компоненту на враге Dummy
+
+Для тестирования сделаем манекен или по другому Dummy врага.
+
+Создаём префаб, добавляем ему:
+
+- SpriteRenderer
+- BoxCollider2D
+- Physics Layer set to Enemy
+- HealthComponent script
+
+И далее пишем ему ещё один скрипт.
 
 ```c#
 using UnityEngine;
@@ -294,6 +363,13 @@ public class DummyController : MonoBehaviour
         Destroy(gameObject);
     }
 }
+```
+
+Если запустить, то пули будут попадать во врага, но с ним ничего не будет.
+Это потому что пуля всё ещё не наносит урон. Обновим у неё метод `OnCollision2D` двумя строчками.
+
+```c#
+using UnityEngine;
 
 // finish collision handling in Bullet script
 public class Bullet : MonoBehaviour
