@@ -20,9 +20,25 @@
 
 ## 2. Пишем скрипт игрока
 
+Из чего будет состоять игрок.
+
+**Основные скрипты игрока:**
+
+- Передвижение
+- Стрельба
+- Здоровье
+
+**Unity компоненты:**
+
+- SpriteRenderer - тут я поменял бы цвет на жёлтый, и размеры 0.5 scale.
+- BoxCollider2D
+- RigidBody2D - тут отключаем гравитацию, блокируем Z-rotation, а далее создаём и добавляем PhysicsMaterial2D для отключения трения (вспоминаем прошлое занятие и стлокновение со стенками).
+
+Про здоровье стоит подумать отдельно, пока что займёмся передвижением и стрельбой.
+
 ### 2.1. Передвижение
 
-// todo компоненты на игрока + базовое передвижение top down + стенки карты
+Передвижение игрока очень просто пишется для top-down view. Считываем значения инпута, нормализуем для того, чтобы избежать увеличеной диагональной скорости (как пример можно привести Undertale в котором есть такой баг).
 
 ```c#
 using UnityEngine;
@@ -65,13 +81,49 @@ public class PlayerController : MonoBehaviour
 }
 ```
 
+Далее просто раставляем стенки вокруг игрока добавив Static Sprite-ы и готово. Запускаем и проверяем работает ли.
+
 ### 2.2. Добавляем игроку стрельбу
 
-// todo пуля префаб (render layer) + спавн пули из центра спрайта игрока + диспавн пули при столкновение
+Первым делом для стрельбы надо сделать пулю. Сделаем скрипт один общий как для пуль игрока, так и для пуль врагов. А раздели где чья пуля путём создания разных префабов.
+
+Начнём с создания префаба пули игрока.
+Добавляем ему следующие компоненты:
+
+- SpriteRenderer - сделаем зелёный кружок. Уменьшим scale объекта до 0.2. Также, чтобы пуля не было видна над игроком, меняем Order in Layer на -1.
+- CircleCollider2D
+- RigidBody2D - отключаем гравитацию и я также заблокировал Z-rotation.
+
+Далее пишем 2 скрипта. Первый для полёта пули, второй для стрельбы этой пули из игрока.
 
 ```c#
 using UnityEngine;
 using UnityEngine.InputSystem;
+
+
+public class Bullet : MonoBehaviour
+{
+    [SerializeField] public int dmg = 1;
+    [SerializeField] public float speed = 10f;
+    public Vector2 dir = Vector2.right; // will be set on creation by player
+
+    // Awake will run too quickly, thus causing
+    // Caller to miss the chance to set dir to required value
+    void Start()
+    {
+        Rigidbody2D body = GetComponent<Rigidbody2D>();
+        dir = Vector2.Normalize(dir);
+        body.linearVelocity = dir * speed;
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        GameObject obj = collision.gameObject;
+        // think about applying dmg
+        Destroy(gameObject); // despawn self
+    }
+}
+
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -129,32 +181,14 @@ public class PlayerAttack : MonoBehaviour
         controls.Dispose();
     }
 }
-
-public class Bullet : MonoBehaviour
-{
-    [SerializeField] public int dmg = 1;
-    [SerializeField] public float speed = 10f;
-    public Vector2 dir = Vector2.right; // will be set on creation by player
-
-    // Awake will run too quickly, thus causing
-    // Caller to miss the chance to set dir to required value
-    void Start()
-    {
-        Rigidbody2D body = GetComponent<Rigidbody2D>();
-        dir = Vector2.Normalize(dir);
-        body.linearVelocity = dir * speed;
-    }
-
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        GameObject obj = collision.gameObject;
-        // think about applying dmg
-        Destroy(gameObject); // despawn self
-    }
-}
 ```
 
+Прицепляем скрипты к пуле и игроку соответственно и пробуем. Должно быть так, что пули не видно, хотя она спавнится. Как вариант, можно дать чуток подебагать детям и посмотреть, что не так.
+
 ### 2.3. Physics Layers
+
+Проблема - пуля и игрока сталкиваются и далее пуля удаляется из сцены.
+Решение - Physics layers.
 
 Работают крайне просто.
 
@@ -166,7 +200,11 @@ public class Bullet : MonoBehaviour
    - `Exclude Layers` - какие слои точно надо игнорировать вне зависимости от матрицы слоёв.
    - `Layer Override Priority` - если два объекта имеют конфликтующие `overrides`, то объект с большим приоритетом будет использоваться за основу. В случае одинакового приоритета объект будет выбран фактически случайно.
 
-// todo фиксим деспавн пули сразу при спавне
+Что мы сделаем для пули и игрока. Добавим их в один слой и назовём его Player. Далее в LayerCollisionMatrix отключим коллизию между Player объектами.
+
+На будущее также создадим слой Enemy, с точно таким же условие игнорирования объектов слоя Enemy.
+
+Тестим пулю, теперь она должна отлично работать и лететть до стен карты.
 
 ## 3. Компонента здоровья
 
