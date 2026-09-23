@@ -268,6 +268,11 @@ public class HealthComponent : MonoBehaviour
         health = maxHealth;
     }
 
+    public bool IsDead()
+    {
+        return health <= 0;
+    }
+
     public int GetHealth()
     {
         return health;
@@ -301,6 +306,7 @@ public class PlayerMovement : MonoBehaviour
     void OnDeath()
     {
         GetComponent<HealthComponent>().Died -= OnDeath; // unsubscribe
+        body.bodyType = RigidbodyType2D.Static; // disables all movements
         enabled = false;
     }
 }
