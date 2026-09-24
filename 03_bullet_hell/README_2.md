@@ -98,9 +98,45 @@ public class BasicEnemyAI : MonoBehaviour
 
 ## 2. Добавляем спавнер врагов
 
-// todo
+// todo расскажем про то как код сделан + как мы реализуем спавнеры
+// todo Random.Range for float -> inclusive, for int -> exclusive
 
-Сразу пишем код, потому что он не сложный.
+```c#
+using UnityEngine;
+
+public class EnemySpawner : MonoBehaviour
+{
+    [SerializeField] float respawnDuration = 3f;
+    float respawnRemaining;
+    [SerializeField] GameObject[] enemyPrefabs;
+    GameObject[] spawnpoints;
+
+    void Start()
+    {
+        spawnpoints = GameObject.FindGameObjectsWithTag("Spawnpoint");
+        respawnRemaining = respawnDuration;
+    }
+
+    void FixedUpdate()
+    {
+        respawnRemaining -= Time.fixedDeltaTime;
+        if (respawnRemaining <= 0f)
+        {
+            respawnRemaining = respawnDuration;
+
+            if (spawnpoints.Length <= 0) return;
+            GameObject selectedSpawn = spawnpoints[Random.Range(0, spawnpoints.Length - 1)];
+            if (selectedSpawn == null) return;
+
+            if (enemyPrefabs.Length <= 0) return;
+            GameObject selectedEnemy = enemyPrefabs[Random.Range(0, enemyPrefabs.Length - 1)];
+            if (selectedEnemy == null) return;
+
+            Instantiate(selectedEnemy, selectedSpawn.transform.position, selectedSpawn.transform.rotation);
+        }
+    }
+}
+```
 
 ## 3. Добавляем анимации игроку и врагам
 
