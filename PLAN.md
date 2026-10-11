@@ -6,15 +6,15 @@
 
 - [02](./02_platformer/) Делаем 2D Platformer. Знакомимся с физикой движка и написанием сложного контроллера персонажа и камерой.
 
-- [03](./03_bullet_hell/) Делаем Top Down 2D Bullet Hell. Знакомимся с physics layers, написанием ИИ врагов и паттерном Object Pooling.
+- [03](./03_bullet_hell/) Делаем Top Down 2D Bullet Hell. Знакомимся с physics layers, написанием ИИ врагов и FSM.
 
 - [04](./04_game_design_basics/) Вводная лекция в Game Design, далее обсуждение и проектирование идей студентов.
 
 ## Главные элементы игры
 
-- [05]() Difficulty Curve and Flow State + Tilemap-ы если не было их на 2ом занятие.
+- [05]() Animator Controller, Sprite Sheet, параметры, переходы. Сюда же Tilemaps если не было на 2-м занятии. **Аудио?**
 
-- [06]() Emergent Gameplay and Risk vs Reward + ScriptableObjects + Git - логично рассказать здесь, так как проект уже достаточно вырос.
+- [06]() Difficulty Curve and Flow State + Emergent Gameplay and Risk vs Reward + ScriptableObjects + Git - логично рассказать здесь, так как проект уже достаточно вырос. **Разделить ли?**
 
 - [07]() Тема по запросу студентов или UI, menus and etc.
 
