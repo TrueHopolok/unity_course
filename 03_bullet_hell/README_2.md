@@ -303,6 +303,5 @@ public class SniperEnemyAI : BasicEnemyAI
 2. Добавить счётчик убитых врагов.
 3. Добавить таймер, сколько игрок выжил по времени.
 4. Добавить врага с FSM, который убегает при получение большого кол-ва урона.
-5. Добавить текст, который появляется при смерти с надписью - "Press R to restart".
 
 [Github ветка с выполненными заданиями.](https://github.com/TrueHopolok/unity_bullet_hell/tree/hw-completed)
