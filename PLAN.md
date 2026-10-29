@@ -15,11 +15,11 @@
 
 ## Главные элементы игры
 
-- [05]() Animator Controller, Sprite Sheet, параметры, переходы. Сюда же Tilemaps если не было на 2-м занятии. **Аудио?**
+- [05]() Difficulty Curve and Flow State + Tilemap-ы + Git.
 
-- [06]() Difficulty Curve and Flow State + Emergent Gameplay and Risk vs Reward + ScriptableObjects + Git - логично рассказать здесь, так как проект уже достаточно вырос. **Разделить ли?**
+- [06]() Animator Controller, Sprite Sheet, параметры, переходы.
 
-- [07]() Тема по запросу студентов или UI, menus and etc.
+- [07]() Emergent Gameplay and Risk vs Reward + ScriptableObjects (или тема по запросу студентов, или UI).
 
 - `08` **Milestone 1** - сделан Core игры. Оценка её и проверка на Scope Creep.
 
