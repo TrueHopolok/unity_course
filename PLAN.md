@@ -15,11 +15,11 @@
 
 ## Главные элементы игры
 
-- [05]() Difficulty Curve and Flow State + Tilemap-ы + Git.
+- [05](./05_difficulty_and_tilemaps/) Difficulty Curve and Flow State + Tilemap-ы + Git.
 
-- [06]() Animator Controller, Sprite Sheet, параметры, переходы.
+- [06](./06_gameplay_and_scriptables/) Emergent Gameplay and Risk vs Reward + ScriptableObjects (или тема по запросу студентов, или UI).
 
-- [07]() Emergent Gameplay and Risk vs Reward + ScriptableObjects (или тема по запросу студентов, или UI).
+- [07]() Animator Controller, Sprite Sheet, параметры, переходы.
 
 - `08` **Milestone 1** - сделан Core игры. Оценка её и проверка на Scope Creep.
 
