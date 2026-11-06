@@ -95,10 +95,190 @@ Emergent Gameplay делится на 2 вида - Intentional и Unintentional,
 
 ## 3. Scriptable objects
 
-todo
+[Готовая репа с примером tilemap-ов](https://github.com/TrueHopolok/unity_scriptables).
+
+### 3.1. Какую проблему решаем
+
+Представим, что у нас в игре есть враги. У каждого свои здоровье, скорость, размер и награда за убийство. Если хранить эти числа внутри префабов, то для пяти врагов придётся открывать пять префабов, чтобы поменять баланс. А новый вид врага без копирования префаба не сделать.
+
+**ScriptableObject** - ассет в проекте, который хранит данные и не лежит на сцене. Данные отделяются от поведения: скрипт отвечает на вопрос _как_ враг действует, ассет отвечает на вопрос _с какими числами_.
+
+Где это пригодится в ваших проектах: предметы, оружие, характеристики врагов, настройки уровней, реплики персонажей.
+
+### 3.2. Готовим демо-проект
+
+Создаём новый Universal 2D проект. Директории `Scripts`, `Prefabs` и `Data`.
+
+Префаб `Enemy`:
+
+- `SpriteRenderer` со спрайтом `Square`
+- `BoxCollider2D`
+- `Rigidbody2D` с `Gravity Scale: 0` и заблокированным Z-rotation
+
+Скрипты врага пока не пишем, сначала сделаем данные.
+
+### 3.3. Создаём EnemyData
+
+Скрипт `EnemyData`. Важно: он наследуется от `ScriptableObject`, а не от `MonoBehaviour`. Его не надо вешать на объект.
+
+```c#
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "EnemyData", menuName = "Scriptable Objects/EnemyData")]
+public class EnemyData : ScriptableObject
+{
+    public int maxHealth = 1;
+    public float speed = 2f;
+    public float size = 1f;
+    public int scoreValue = 1;
+    public Color color = Color.red;
+}
+```
+
+Атрибут `CreateAssetMenu` добавляет пункт в меню создания. В окне Project: `RMB -> Create -> Scriptable Objects -> Enemy Data`.
+
+Создаём три ассета в директории `Data` и заполняем значения в инспекторе:
+
+| Ассет        | HP  | Скорость | Размер | Очки | Цвет    |
+| ------------ | --- | -------- | ------ | ---- | ------- |
+| `BasicData`  | 1   | 2        | 1      | 1    | красный |
+| `TankData`   | 4   | 1        | 1.5    | 5    | зелёный |
+| `RunnerData` | 1   | 5        | 0.7    | 3    | жёлтый  |
+
+### 3.4. Пишем врага
+
+Враг получает данные снаружи через метод `Init`, а все числа берёт из них.
+
+```c#
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    EnemyData data;
+    int health;
+    Rigidbody2D body;
+
+    void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+    }
+
+    // Called by the spawner right after Instantiate
+    public void Init(EnemyData enemyData)
+    {
+        data = enemyData;
+        health = data.maxHealth;
+        GetComponent<SpriteRenderer>().color = data.color;
+        transform.localScale = Vector3.one * data.size;
+    }
+
+    void FixedUpdate()
+    {
+        if (data == null) return;
+        body.linearVelocity = Vector2.down * data.speed;
+
+        // Despawn when the enemy leaves the screen
+        if (transform.position.y < -7f) Destroy(gameObject);
+    }
+
+    public void TakeDamage(int dmg)
+    {
+        health -= dmg;
+        if (health > 0) return;
+
+        Debug.Log("Score +" + data.scoreValue);
+        Destroy(gameObject);
+    }
+}
+```
+
+Добавляем этот скрипт на префаб `Enemy`. Поле для данных в инспекторе мы не делали: данные приходят из спавнера.
+
+### 3.5. Спавнер и клики
+
+Спавнер выбирает случайный `EnemyData` и создаёт врага с этими данными.
+
+```c#
+using UnityEngine;
+
+public class EnemySpawner : MonoBehaviour
+{
+    [SerializeField] GameObject enemyPrefab;
+    [SerializeField] EnemyData[] enemyTypes;
+    [SerializeField] float spawnInterval = 1f;
+    float timer;
+
+    void FixedUpdate()
+    {
+        timer -= Time.fixedDeltaTime;
+        if (timer > 0f) return;
+        timer = spawnInterval;
+
+        if (enemyPrefab == null || enemyTypes.Length <= 0) return;
+
+        Vector3 pos = new Vector3(Random.Range(-8f, 8f), 6f, 0f);
+        GameObject obj = Instantiate(enemyPrefab, pos, Quaternion.identity);
+        EnemyData data = enemyTypes[Random.Range(0, enemyTypes.Length)];
+        obj.GetComponent<Enemy>().Init(data);
+    }
+}
+```
+
+Скрипт клика. Он повторяет то, что мы делали с мышью в 3-й лекции.
+
+```c#
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class ClickDamage : MonoBehaviour
+{
+    void Update()
+    {
+        if (!Mouse.current.leftButton.wasPressedThisFrame) return;
+
+        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        Collider2D hit = Physics2D.OverlapPoint(mouseWorldPos);
+        if (hit != null && hit.TryGetComponent<Enemy>(out Enemy enemy))
+        {
+            enemy.TakeDamage(1);
+        }
+    }
+}
+```
+
+Создаём пустой объект `Game` и вешаем на него оба скрипта. В `EnemySpawner` перетаскиваем префаб и три ассета в массив `Enemy Types`. Запускаем: падают враги трёх видов, по ним можно кликать, очки выводятся в консоль.
+
+Теперь баланс правится в ассетах. Можно менять числа прямо во время Play и сразу видеть результат.
+
+### 3.6. Две ловушки
+
+**1. Порядок вызова.**
+
+Когда спавнер вызывает `Instantiate`, `Awake` у врага уже сработал, а `Init` ещё нет. Поэтому данные применяем в `Init`, а не в `Awake`. Если читать `data` в `Awake`, там будет пусто, и получим `NullReferenceException`.
+
+**2. ScriptableObject это общий ассет.**
+
+Все враги с одним `GruntData` читают одни и те же данные. Если один из них изменит `data.maxHealth` в коде, это изменится у всех. В редакторе значение ещё и останется после выхода из Play mode.
+
+Правило: данные из ScriptableObject **только читаем**. Всё, что меняется в игре (текущее здоровье, таймеры), хранится в самом враге. Именно поэтому в `Enemy` есть отдельная переменная `health`, а `maxHealth` остаётся в ассете.
+
+### 3.7. Практика
+
+1. Создайте четвёртого врага **только через новый ассет**, без единой строчки нового кода. Добавьте его в массив спавнера.
+2. Сделайте так, чтобы опасный враг давал больше очков (`scoreValue`). Игрок теперь выбирает, кого убивать первым: быстрого жёлтого или медленного синего. Это Risk vs Reward из этой же лекции.
+3. Добавьте новое поле в `EnemyData` (например, `damageToPlayer` или `name`) и выведите его в консоль при смерти врага.
+
+Тем, у кого уже есть свой проект: подумайте, какие данные можно вынести в ассеты (предметы, оружие, уровни), и сделайте один такой ассет.
+
+### 3.8. Применяем к Bullet Hell (домашнее задание)
+
+Тот же приём можно использовать в bullet hell из 3-й лекции: вынести скорость, перезарядку, здоровье и префаб пули врагов в `EnemyData`. Тогда новый тип врага добавляется без нового кода.
 
 ## Итого
 
 По итогу дети должны были научиться:
 
-- todo
+- Понимать, что такое эмерджентный геймплей и как сделать так, чтобы механики взаимодействовали друг с другом
+- Создавать ситуацию выбора по принципу риск/награда
+- Использовать ScriptableObject для хранения данных
+- Отделять данные от поведения и менять баланс без правки кода
