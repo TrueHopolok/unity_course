@@ -19,19 +19,17 @@
 
 - [06](./06_gameplay_and_scriptables/) Emergent Gameplay and Risk vs Reward + ScriptableObjects (или тема по запросу студентов, или UI).
 
-- [07]() Animator Controller, Sprite Sheet, параметры, переходы.
+- [07](./07_user_interface/) UI: Canvas, HUD, меню, пауза. Тема по просьбе студентов.
 
 - `08` **Milestone 1** - сделан Core игры. Оценка её и проверка на Scope Creep.
 
 ## Визуал и ощущение от игры
 
-Если UI не был рассказан на 7ом - рассказать на 9ой лекции вместо запланированной темы с 11ой лекции, а 9 и 10 сдвинуть на 10 и 11.
-
 - [09]() Game feel and Player Feedback + читы в пользу игрока (coyote jump, input buffering), Audio Systems, ScreenShake, Particles.
 
 - [10]() Продолжение прошлой темы, но теперь про Шейдеры и если надо то дополняем инфу про Particles.
 
-- [11]() Тема по запросу студентов или TODO (например углубление в particles?).
+- [11]() Animator Controller, Sprite Sheet, параметры, переходы. Если студенты попросят другую тему, анимации сдвигаются на 14.
 
 - `12` **Milestone 2** - сделан MVP. Оценка её.
 
