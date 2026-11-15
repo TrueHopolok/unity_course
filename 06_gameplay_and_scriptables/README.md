@@ -95,7 +95,7 @@ Emergent Gameplay делится на 2 вида - Intentional и Unintentional,
 
 ## 3. Scriptable objects
 
-[Готовая репа с примером tilemap-ов](https://github.com/TrueHopolok/unity_scriptables).
+[Готовая репа с примером scriptables](https://github.com/TrueHopolok/unity_scriptables).
 
 ### 3.1. Какую проблему решаем
 
