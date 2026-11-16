@@ -127,6 +127,10 @@ Game Juice и Player Feedback дополняют ядро Game Feel-а, а им�
 
 todo
 
+Очень полезная ссылка для генерации 8-битных звуков - [SFXR](https://sfxr.me/).
+
+fix enemy death on courutine (prbly change boolean to false)
+
 ## 3. Screenshake and particles
 
 todo
