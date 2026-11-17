@@ -25,9 +25,9 @@
 
 ## Визуал и ощущение от игры
 
-- [09](./09_game_feel/) Game feel and Player Feedback + читы в пользу игрока (coyote jump, input buffering), Audio Systems, ScreenShake, Particles.
+- [09](./09_game_feel/) Game feel and Player Feedback + читы в пользу игрока (coyote jump, input buffering), Audio Systems и ScreenShake.
 
-- [10]() Продолжение прошлой темы, но теперь про Шейдеры и если надо то дополняем инфу про Particles.
+- [10]() Продолжение прошлой темы, но теперь про ScreenShake, Particles и Shaders.
 
 - [11]() Animator Controller, Sprite Sheet, параметры, переходы. Если студенты попросят другую тему, анимации сдвигаются на 14.
 
