@@ -29,15 +29,17 @@
 
 - [10](./10_screenshake_particles/) Продолжение прошлой темы, но теперь про ScreenShake и Particles.
 
-- [11]() Animator Controller, Sprite Sheet, параметры, переходы. Если студенты попросят другую тему, анимации сдвигаются на 14.
+- [11](./11_persistance/) Playtesting, Accessibility and Persistence: Save files, PlayerPrefs, меню настроек.
 
-- `12` **Milestone 2** - сделан MVP. Оценка её.
+- `12` **Milestone 2** - сделан MVP. Оценка её. Если остаётся время, можно начать анимации.
 
 ## Полировка и публикация игры
 
-- [13]() Playtesting, Accessibility and Persistence + Save files, Player prefs.
+Анимации в полировке, так как по времени студенты мало вероятно что успеют добавить анимации и спрайты в игру.
 
-- [14]() Тема по запросу студентов или TODO (например profiler).
+- [13]() Animator Controller, Sprite Sheet, параметры, переходы.
+
+- [14]() Тема по запросу студентов или profiler.
 
 - [15]() Building Game and Publishing test builds on [itch.io](https://itch.io/).
 
