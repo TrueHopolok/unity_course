@@ -2,6 +2,8 @@
 
 Продолжение про Game Feel и Game Juice, но на практике с тряской экрана и системой частиц.
 
+Пример можно посмотреть в [unity_visuals](https://github.com/TrueHopolok/unity_visuals).
+
 P.S.: Можно также на этой лекции рассказать [hitstop](../extras/hitstop/) механику.
 
 ## Темы урока
