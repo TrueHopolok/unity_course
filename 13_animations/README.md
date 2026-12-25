@@ -97,6 +97,8 @@ transform.position = Vector2.Lerp(startPos, endPos, EaseIn(t / duration));
 [SerializeField] AnimationCurve curve;
 
 transform.position = Vector2.Lerp(startPos, endPos, curve.Evaluate(t / duration));
+
+transform.position = (endPos - startPos) * curve.Evaluate(t / duration) + startPos;
 ```
 
 `curve.Evaluate(x)` возвращает значение кривой в точке `x`. Горизонтальная ось кривой это время (0-1), вертикальная это то, что подставляется в Lerp как `t`.
