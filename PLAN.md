@@ -43,6 +43,6 @@
 
 - [14](./14_profiling_and_debugging/) Тема по запросу студентов или profiler.
 
-- [15](./15_builds) Building Game and Publishing test builds on [itch.io](https://itch.io/).
+- [15](./15_building_and_publishing/) Building Game and Publishing test builds on [itch.io](https://itch.io/).
 
 - `16` **Milestone 3** - игра закончена. Финальное оценивание и play test проектов.
