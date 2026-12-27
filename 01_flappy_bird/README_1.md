@@ -2,7 +2,7 @@
 
 Делаем Flappy Bird, знакомимся с интерфейсом движка и языком программирования C#.
 
-Лекция имеет много потенциально не очень нужной информации (4.4. глава). Возможно стоит что то не рассказывать или рассказать поверхностно.
+Лекция имеет много потенциально не очень нужной информации (4.4. глава). Возможно стоит что-то не рассказывать или рассказать поверхностно.
 
 ## Темы урока
 
@@ -30,7 +30,7 @@
 Начнём с работы в 2D, поэтому проект создаём из `Universal 2D Preset`.
 
 Цель этой и следующей лекции разобраться в движке и написать Flappy Bird.
-Репа с готовой игрой есть на 2ой лекции в секции - Итоги.
+Репа с готовой игрой есть на 2-й лекции в секции - Итоги.
 
 ### 3.1. Интерфейс Unity
 
@@ -53,15 +53,15 @@ Layout можно кастомизировать. Я советую выбрат
 ### 3.2. Базовые компоненты
 
 - **GameObject** - всё что есть в сцене да и сама сцена является GameObject-ом.
-  Сам по себе это просто контейнер имеющий позицию, вращение и маштаб как параметры и всё.
+  Сам по себе это просто контейнер имеющий позицию, вращение и масштаб как параметры и всё.
 
-- **Component** - поведение GameObject-a. Например GameObject может иметь Sprite Component для отображения картинки и может иметь Physics Component для обработки физики.
+- **Component** - поведение GameObject-а. Например GameObject может иметь Sprite Component для отображения картинки и может иметь Physics Component для обработки физики.
 
 - **Scene** - контейнер который содержит все GameObject-ы. Обычно уровень / меню, по сути корневой GameObject от которого строится игра.
 
-Попробуем создать что нибудь.
+Попробуем создать что-нибудь.
 
-1. В `Hierarchy` нажимаем на плюсик в левом-верхнем углу. Выбираем `create empty`.
+1. В `Hierarchy` нажимаем на плюсик в левом верхнем углу. Выбираем `create empty`.
 
 2. В `Inspector` нажимаем добавить компонент. Выбираем `SpriteRenderer`.
 
@@ -89,7 +89,7 @@ Layout можно кастомизировать. Я советую выбрат
 Как правило скрипты называются по схеме `ObjectController`.
 
 Далее прикрепим скрипт к птичке. Нажимаем и перетягиваем скрипт на нужный нам объект.
-В случае если скрипт был создан 2ым способом, то можно ничего не делать, так как скрипт уже будет прикреплён.
+В случае если скрипт был создан 2-м способом, то можно ничего не делать, так как скрипт уже будет прикреплён.
 
 Теперь для открытия скрипта в редакторе есть 2 способа.
 
@@ -109,7 +109,7 @@ Layout можно кастомизировать. Я советую выбрат
 - `k_field` - [optional] prefix `k_` for any constants (both private and public)
 - `Door` - variables are generally nouns
 - `isDead` - `is` and/or `has` for boolean variables
-- `SetVariableToValue` - methods and functions start with verb
+- `SetVariableToValue` - methods and functions start with a verb
 - `OpeningDoor` - event starts
 - `DoorOpened` - event ended
 - `OnOpeningDoor` - handler for the event
@@ -124,7 +124,7 @@ Unity обычно использует Composition с чего мы также 
 - **ECS** - Entity Component System.
   Unity позволяет работать с ECS, а сама по себе парадигма очень эффективна за счёт кэширования и лёгкого параллелизма.
   Однако парадигма накладывает ограничения при разработке, поэтому эту парадигму мы рассмотрим на занятиях позже.
-  - Entity - просто id какого либо объекта
+  - Entity - просто id какого-либо объекта
   - Component - инфа, которую можно прикрепить к объекту
   - System - отдельная система которая обрабатывает все компоненты.
 
@@ -183,7 +183,7 @@ public struct B
 
 
 // Classes:
-// MonoBehaviour is base class for all Unity objects.
+// MonoBehaviour is the base class for all Unity objects.
 // It has Awake, Start, Update, FixedUpdate.
 public class A : MonoBehaviour
 {
@@ -198,7 +198,7 @@ public class A : MonoBehaviour
     void Awake() {}
 
     // Executed once before first frame when object is added, but after Awake
-    // Used to initialization ans referencing other objects
+    // Used for initialization and referencing other objects
     void Start() {}
 
     // Executed each frame with various delay
@@ -271,7 +271,7 @@ public class Bird : MonoBehaviour
     }
 
     // Everything is handled here including input,
-    // with sole exception of physics of course
+    // with the sole exception of physics of course
     void Update()
     {
         if (jumpAction.WasPressedThisFrame())
@@ -311,8 +311,8 @@ public class Bird : MonoBehaviour
 
 ## Итоги
 
-На этом 1ую часть лекции можно закончить.
-По итогу дети должны были научится:
+На этом 1-ю часть лекции можно закончить.
+По итогу дети должны были научиться:
 
 - Скачать и установить Unity (если до этого не был)
 - Ориентироваться в редакторе

@@ -18,7 +18,7 @@
 
 ### 1.1. Решение через коллайдер
 
-Важное примечание. Добавлять несколько одинаковых видов коллайдера одному объекту нельзя (в отличие он других движков). Для того, чтобы проверить есть ли с кем то коллизия можно манульно сделать проверку используя `Physics2D`.
+Важное примечание. Добавлять несколько одинаковых видов коллайдера одному объекту нельзя (в отличие он других движков). Для того, чтобы проверить есть ли с кем то коллизия можно мануально сделать проверку используя `Physics2D`.
 
 Тут используется `Physics2D.OverlapBox(pos, size, angle)` в момент, когда скорость 0, чтобы понять есть ли пол под нами. Что это делает - создаёт прямоугольник, который делает проверку коллизии с объектами на экране. В случае столкновения, возвращает первый объект во время проверки.
 
@@ -39,7 +39,7 @@ void UpdateJumpStates_ColliderVariant()
     hitboxPosition += hitbox.offset;
     Vector2 hitboxSize = hitbox.size;
 
-    // 0.01f needed to avoid border collission with player hitbox
+    // 0.01f needed to avoid border collision with player hitbox
     hitboxPosition.y -= hitboxSize.y * (0.5f + checkSize / 2) + 0.01f;
     hitboxSize.y = hitboxSize.y * checkSize;
     isGrounded = Physics2D.OverlapBox(hitboxPosition, hitboxSize, 0f) != null;
@@ -50,7 +50,7 @@ void UpdateJumpStates_ColliderVariant()
 
 Альтернативное решение это использование RayCast-ов. Боятся не надо, это не RayTraycing. RayCast создаёт луч (Ray) и делаем проверку на коллизию (Cast).
 
-В этой ситуации ними чуть больше возни и не факт что дают буст производительности, однако часто они являются незаменимыми помошниками. Например FPS игры делают стрельбу с помощью HitScan-ов, которые как раз и являются RayCast-ами.
+В этой ситуации ними чуть больше возни и не факт что дают буст производительности, однако часто они являются незаменимыми помощниками. Например FPS игры делают стрельбу с помощью HitScan-ов, которые как раз и являются RayCast-ами.
 
 Создать RayCast можно с помощью `Physics2D.Raycast(pos, dir, length)`.
 
@@ -74,7 +74,7 @@ void UpdateJumpStates_RaycastVariant()
     hitboxPosition += hitbox.offset;
     Vector2 hitboxSize = hitbox.size;
 
-    // 0.01f needed to avoid border collission with player hitbox
+    // 0.01f needed to avoid border collision with player hitbox
     hitboxPosition.y -= hitboxSize.y * 0.5f + 0.01f;
     hitboxPosition.x -= hitboxSize.x / 2;
 
@@ -161,7 +161,7 @@ public class PlayerMovement : MonoBehaviour
         hitboxPosition += hitbox.offset;
         Vector2 hitboxSize = hitbox.size;
 
-        // 0.01f needed to avoid border collission with player hitbox
+        // 0.01f needed to avoid border collision with player hitbox
         hitboxPosition.y -= hitboxSize.y * (0.5f + checkSize / 2) + 0.01f;
         hitboxSize.y = hitboxSize.y * checkSize;
         isGrounded = Physics2D.OverlapBox(hitboxPosition, hitboxSize, 0f) != null;
@@ -188,7 +188,7 @@ public class PlayerMovement : MonoBehaviour
         hitboxPosition += hitbox.offset;
         Vector2 hitboxSize = hitbox.size;
 
-        // 0.01f needed to avoid border collission with player hitbox
+        // 0.01f needed to avoid border collision with player hitbox
         hitboxPosition.y -= hitboxSize.y * 0.5f + 0.01f;
         hitboxPosition.x -= hitboxSize.x / 2;
 
@@ -321,7 +321,7 @@ public class PlayerCameraConnector : MonoBehaviour
     void Start()
     {
         // Important that this method is called ONCE not every frame
-        // Since otherwise it would EAT perfomance
+        // Since otherwise it would EAT performance
         GameObject obj = GameObject.FindWithTag("MainCamera");
         CameraController control = obj.GetComponent<CameraController>();
         control.target = gameObject;

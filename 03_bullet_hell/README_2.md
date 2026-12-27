@@ -85,7 +85,7 @@ public class BasicEnemyAI : MonoBehaviour
     }
 
     // Move by default moves towards the player
-    // Can be overriden for new behaviour
+    // Can be overridden for new behaviour
     virtual protected void Move()
     {
         Vector2 dir = Vector2.Normalize(player.transform.position - transform.position);
@@ -93,7 +93,7 @@ public class BasicEnemyAI : MonoBehaviour
     }
 
     // Attack the player
-    // By default shoots the bullet, but can be overriden
+    // By default shoots the bullet, but can be overridden
     // The reload is handled in the FixedUpdate
     virtual protected void Attack()
     {
